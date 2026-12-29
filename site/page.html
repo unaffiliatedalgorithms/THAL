@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THAL · Conversation prompt generator</title>
-<meta name="description" content="Shuffle a THAL prompt for a new chat. Seven tensions, eleven languages and nine narrative forms. Runs entirely in your browser.">
+<meta name="description" content="Shuffle a THAL prompt for a new chat. Seven tensions, eleven languages and ten narrative forms. Runs entirely in your browser.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102f2b;--line:#c9cabe;--pine:#10554b;--paper:#f7f5ec;--gold:#f0c579}
@@ -58,12 +58,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 42px;flex-wrap:wrap}
 <div class="small kicker">Conversation prompt generator</div>
 <h1>Begin with<br><em>a story.</em></h1>
 <p>Copy the prompt into a new chat and add your question. Each reply opens with a tiny story inspired by your message, followed by a translation and the answer.</p>
-<div class="actions"><button id="copy">Copy prompt</button><button id="shuffle">↻ Shuffle</button></div>
-<div id="status" role="status">Your deck is ready. Shuffle to change the order.</div>
+<div class="actions"><button id="copy" disabled>Copy prompt</button><button id="shuffle" disabled>↻ Shuffle</button></div>
+<div id="status" role="status">Loading the prompt…</div>
 <noscript>JavaScript is off. Open the prompt below and copy it manually.</noscript>
 </div>
 <div class="card" aria-live="polite">
-<div class="top small"><span>Opening draw</span><span>001 / 693</span></div>
+<div class="top small"><span>Opening draw</span><span>001 / 770</span></div>
 <div class="art">
 <svg viewBox="-150 -150 300 300" fill="none" stroke="#f0c579" aria-hidden="true">
 <circle r="140" opacity=".4"/><circle r="133" stroke-dasharray="1 6"/><g id="lines" opacity=".66"></g>
@@ -74,18 +74,38 @@ footer{border-top:1px solid var(--line);padding:24px 0 42px;flex-wrap:wrap}
 </div>
 </section>
 <details id="panel"><summary>Read the prompt</summary>
+<p><a id="source" href="./THAL-770.txt">Original prompt (.txt)</a> · The box below contains your shuffled deck.</p>
 <textarea id="prompt" aria-label="Full prompt" readonly spellcheck="false">{{PROMPT}}</textarea>
-<a class="download" id="save" download="THAL-693.txt" hidden>Save this deck as text ↓</a>
+<a class="download" id="save" download="THAL-770.txt" hidden>Save this deck as text ↓</a>
 </details>
 <details><summary>How the deck works</summary>
-<p>Each opening code combines a number for one of seven tensions, a letter for one of eleven languages and a symbol for one of nine story forms. The full prompt includes the key and all sixteen THAL directives.</p>
-<p>The 77 language and tension pairs run alongside nine story forms. Both lists advance one step per reply. They return to their starting positions together after 693 turns.</p>
+<p>Each opening code combines a number for one of seven tensions, a letter for one of eleven languages and a symbol for one of ten story forms. The full prompt includes the key and all sixteen THAL directives.</p>
+<p>The 77 language and tension pairs run alongside ten story forms. Both lists advance one step per reply. They return to their starting positions together after 770 turns.</p>
 <p>The chat model tracks the deck itself and can lose its place. If that happens, paste the last correct footer and ask it to resume from the next draw. Historical languages may be approximate.</p>
 </details>
 </main>
 <footer><span>Shuffled locally in your browser</span><a href="https://github.com/unaffiliatedalgorithms/THAL/blob/main/ETHICS">Ethical use ↗</a></footer>
 <script>
-const el=id=>document.getElementById(id), box=el('prompt'), base=box.value.split('\n| ')[0]+'\n| ';
+const el=id=>document.getElementById(id), box=el('prompt');
+const fallback=box.value;
+let deck;
+function parsePrompt(text){
+ const source=text.replace(/\r\n?/g,'\n');
+ const footer=source.match(/\nPAIRS\n\| ([\s\S]+?)\nFORMS\n\| ([^\n]+)\n```\s*$/);
+ if(!source.startsWith('# THAL') || !footer) throw Error('Missing THAL footer');
+ const labels=new Map();
+ for(const line of source.slice(0,footer.index).split('\n')){
+  const m=line.match(/^(.)  (.+)$/u);
+  if(m) labels.set(m[1],m[2].split('.')[0]);
+ }
+ const pairs=footer[1].trim().split(/\s+/), forms=footer[2].trim().split(/\s+/);
+ if(new Set(pairs).size!==77 || pairs.length!==77 ||
+    pairs.some(p=>!(/^[1-7][A-HJKL]$/).test(p) || !labels.has(p[0]) || !labels.has(p[1])) ||
+    new Set(forms).size!==10 || forms.length!==10 ||
+    forms.some(f=>f.length!==1 || !labels.has(f) || /[a-zA-Z0-9|]/.test(f)))
+  throw Error('Invalid deck');
+ return {base:source.slice(0,footer.index)+'\nPAIRS\n| ',pairs,forms,labels,source};
+}
 function draw(n){
  const a=new Uint32Array(1), cap=4294967296-4294967296%n;
  do{crypto.getRandomValues(a)}while(a[0]>=cap);
@@ -96,17 +116,10 @@ function shuffle(items){
  return items;
 }
 function fresh(){
- const cards=[];
- for(const t of 'ABCDEFGHJKL') for(let d=1;d<=7;d++) cards.push(d+t);
- shuffle(cards);
+ const cards=shuffle([...deck.pairs]);
  const rows=[];
  while(cards.length) rows.push(cards.splice(0,11).join(' '));
- return base+rows.join('\n')+'\nFORMS\n| '+shuffle(Array.from('♪☘☺∀#«±★§')).join(' ')+'\n```\n';
-}
-const labels = new Map();
-for(const line of base.split('\n')){
- const match=line.match(/^(.)  (.+)$/u);
- if(match) labels.set(match[1],match[2].split('.')[0]);
+ return deck.base+rows.join('\n')+'\nFORMS\n| '+shuffle([...deck.forms]).join(' ')+'\n```\n';
 }
 for(let i=0;i<36;i++){
  const petal=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
@@ -116,6 +129,7 @@ for(let i=0;i<36;i++){
  el('lines').appendChild(petal);
 }
 function render(){
+ const {labels}=deck;
  const [,pairs,forms]=box.value.split('\n| ');
  const [n,l]=pairs, f=forms[0];
  el('code').textContent=n+l+f;
@@ -150,7 +164,28 @@ el('copy').onclick=async()=>{
   status.textContent='Use Copy on the selected prompt below.';
  }finally{el('shuffle').disabled=false}
 };
-deal();
+async function init(){
+ const link=el('source');
+ if(location.protocol==='https:' || location.protocol==='http:'){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),6500);
+  try{
+   const response=await fetch(link.href,{cache:'no-cache',signal:controller.signal});
+   if(!response.ok) throw Error('Prompt unavailable');
+   deck=parsePrompt(await response.text());
+  }catch{
+   link.textContent='Source unavailable · using bundled prompt';
+  }finally{clearTimeout(timer)}
+ }else{
+  link.textContent='Bundled prompt (.txt)';
+  link.href=URL.createObjectURL(new Blob([fallback],{type:'text/plain;charset=utf-8'}));
+ }
+ deck??=parsePrompt(fallback);
+ box.value=deck.source;
+ deal();
+ el('copy').disabled=el('shuffle').disabled=false;
+}
+init();
 </script>
 </body>
 </html>

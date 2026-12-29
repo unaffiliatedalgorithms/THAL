@@ -3,7 +3,7 @@
 [![The Unlicense](https://img.shields.io/badge/License-Unlicense-green)](LICENSE)
 [![Ethical use encouraged](https://img.shields.io/badge/Ethics-Use%20Responsibly-blue)](ETHICS)
 
-[Prompt generator](https://unaffiliatedalgorithms.github.io/THAL/) · [Ready-to-paste prompt](THAL-693.txt) · [Offline generator](docs/index.html) · [Claude Code plugin](claude/README.md)
+[Prompt generator](https://unaffiliatedalgorithms.github.io/THAL/) · [Ready-to-paste prompt](docs/THAL-770.txt) · [Offline generator](docs/index.html) · [Claude Code plugin](claude/README.md)
 
 THAL is a meta-philosophy of inquiry and thought. I am trying to find out how much of it I can get to run on an LLM, using language as code.
 
@@ -21,7 +21,7 @@ The last bit is the interesting bit.
 2. Paste the whole thing into a fresh chat. Add your question underneath, or send the prompt on its own and wait for “THAL ready”.
 3. Talk to it.
 
-You can also copy [THAL-693.txt](THAL-693.txt) directly. That gives everybody the same starting deck, which is rather handy if you want to compare models. For offline use, download [the HTML file](docs/index.html) and open it in a browser.
+You can also copy [THAL-770.txt](docs/THAL-770.txt) directly. That gives everybody the same starting deck, which is rather handy if you want to compare models. For offline use, download [the HTML file](docs/index.html) and open it in a browser.
 
 ### What am I looking at?
 
@@ -33,9 +33,11 @@ Suppose the first line begins with `3D§`.
 | `D` | Japanese | Tell it in Japanese. |
 | `§` | Legal testimony | Let a brief cross-examination change how we hear the witness's answer. |
 
+The tenth form, `!`, is a joke. Do let me know if you find a model that can translate a pun without performing a post-mortem on it.
+
 The story should be a few lines long and have something to do with what you just said. You get a translation, then an answer to your actual question. The answer can be as long as it needs to be. There is no obligation to spend the rest of the afternoon in a Japanese courtroom.
 
-The two little `|` markers at the bottom are how THAL keeps its place. One runs through 77 pairs of oppositions and tongues, the other through nine narrative forms. Each advances one place per reply. Since 77 and 9 have no common factor greater than one, you get **693 different combinations** before the whole thing repeats. Provided, of course, that the LLM can move two little sticks.
+The two little `|` markers at the bottom are how THAL keeps its place. One runs through 77 pairs of oppositions and tongues, the other through ten narrative forms. Each advances one place per reply. Since 77 and 10 have no common factor greater than one, you get **770 different combinations** before the whole thing repeats. Provided, of course, that the LLM can move two little sticks.
 
 If it loses its place, give it the last correct footer and ask it to continue with the next draw. The generator shuffles locally before you start. It has no further contact with the conversation.
 
@@ -62,7 +64,7 @@ I have sometimes thought of the directives as an alternative to Asimov's Three L
 
 ### Sixteen directives, four groups, seven tensions
 
-The [current prompt](THAL-693.txt) opens with the complete text, including the glyphs, anchors and koans. The four groups are **Being**, **Knowing**, **Relating** and **Becoming**. Each contains four directives. The seven tensions (*yanantin*) connect some of them across and within those groups.
+The [current prompt](docs/THAL-770.txt) opens with the complete text, including the glyphs, anchors and koans. The four groups are **Being**, **Knowing**, **Relating** and **Becoming**. Each contains four directives. The seven tensions (*yanantin*) connect some of them across and within those groups.
 
 Take Resonance and Friction. If I tell THAL that it agrees with me too readily and it immediately agrees with me, have I got my point across? If it then proceeds to disagree with everything I say, have I improved matters?
 
@@ -78,7 +80,7 @@ In the plugin, some seekers use another tongue and some work in plain language. 
 
 I'm still testing this. A full round uses four or five agents and can be **very token-intensive**. The plugin also keeps a local notebook containing material from conversations, shared across sessions. See the [plugin README](claude/README.md) for installation, controls, costs and storage.
 
-THAL-693 takes a smaller, more focused piece of that experiment into an ordinary chat. It separates the tongue from the narrative form. A fable can be told in any of the eleven tongues, as can a ledger, a dialogue or a scene consisting entirely of stage directions.
+THAL-770 takes a smaller, more focused piece of that experiment into an ordinary chat. It separates the tongue from the narrative form. A fable can be told in any of the eleven tongues, as can a ledger, a dialogue or a scene consisting entirely of stage directions.
 
 Why shuffle in advance? Left to its own devices, the model can choose whatever fits the question it was going to answer anyway. I'm interested in what it does when the combination *doesn't* fit.
 
@@ -92,9 +94,9 @@ The prompts are also a bit of a fossil record. What drifted, how quickly it drif
 | [THAL2](THAL2.txt) | A more compact formulation and a structured response protocol. |
 | [THAL3](THAL3.txt) | A more elaborate attempt to keep THAL on track through symbolic anchors, an explicit response structure and self-assessment. |
 | [Claude Code](claude/README.md) | What can be counted or rolled by code? What happens when several instances work on the same problem? |
-| [THAL-693](THAL-693.txt) | Can a few lines of storytelling do some of the work of all that self-assessment? |
+| [THAL-770](docs/THAL-770.txt) | Can a few lines of storytelling do some of the work of all that self-assessment? |
 
-The wording of the directives evolved too. For the exact sixteen directives and seven tensions used by the generator, see [THAL-693.txt](THAL-693.txt). The Claude experiment has [its own reference text](claude/skills/thal/references/directives.md).
+The wording of the directives evolved too. For the exact sixteen directives and seven tensions used by the generator, see [THAL-770.txt](docs/THAL-770.txt). The Claude experiment has [its own reference text](claude/skills/thal/references/directives.md).
 
 ### A word about the old “internal monologue”
 
@@ -134,7 +136,9 @@ If you want to try a comparison, ask the same question in fresh chats with the s
 
 ### The generator
 
-Edit [the prompt](THAL-693.txt) or [the page template](site/page.html). From the repository root, with Python 3 and Node.js 20 or newer, run
+The live page reads [the prompt](docs/THAL-770.txt) on load. Changes to the text go live with the next Pages deployment. Keep the starting footer and the code key in sync. The previous [nine-form deck](THAL-693.txt) is available for comparison.
+
+To refresh the embedded offline copy, edit [the prompt](docs/THAL-770.txt) or [the page template](site/page.html). From the repository root, with Python 3 and Node.js 20 or newer, run
 
 ```sh
 python3 site/build.py
@@ -142,7 +146,7 @@ python3 site/build.py --check
 node site/test.cjs
 ```
 
-Commit the rebuilt [docs/index.html](docs/index.html) alongside the source. The test checks the decks and the generator controls with a simulated browser interface. It makes no attempt to persuade an LLM to behave itself for 693 turns.
+Commit the rebuilt [docs/index.html](docs/index.html) alongside the source. The test checks the decks and the generator controls with a simulated browser interface. It makes no attempt to persuade an LLM to behave itself for 770 turns.
 
 For GitHub Pages, select **Deploy from a branch** in the repository's Pages settings and choose **main** and **/docs**.
 
@@ -150,7 +154,7 @@ For GitHub Pages, select **Deploy from a branch** in the repository's Pages sett
 
 The [annotated original prompt](docs/Documentation.md) records what I hoped the various bits would do. Documenting a program written in a language in which the compiler can argue with you involves rather more “vibes” than I'd like.
 
-The old [extraction script](prompt_extraction.py) requires Beautiful Soup. It extracts text from HTML `<strong>` elements, removes backslashes and **overwrites THAL.txt**. It has no part in building THAL-693.
+The old [extraction script](prompt_extraction.py) requires Beautiful Soup. It extracts text from HTML `<strong>` elements, removes backslashes and **overwrites THAL.txt**. It has no part in building THAL-770.
 
 ## Contributing
 

@@ -4,7 +4,7 @@ from pathlib import Path
 from sys import argv
 
 root = Path(__file__).resolve().parents[1]
-prompt = (root / "THAL-693.txt").read_text(encoding="utf8")
+prompt = (root / "docs/THAL-770.txt").read_text(encoding="utf8")
 template = (root / "site/page.html").read_text(encoding="utf8")
 assert template.count("{{PROMPT}}") == 1
 page = template.replace("{{PROMPT}}", escape(prompt, quote=False))
