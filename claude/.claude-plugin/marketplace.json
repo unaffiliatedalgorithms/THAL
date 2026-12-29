@@ -1,0 +1,6 @@
+{
+  "name": "thal-home",
+  "owner": {"name": "THAL"},
+  "description": "THAL, from a folder on this machine",
+  "plugins": [{"name": "thal", "source": "./", "description": "A thinking partner whose principles are moves, not moods"}]
+}

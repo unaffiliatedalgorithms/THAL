@@ -1,0 +1,14 @@
+{
+  "name": "thal",
+  "displayName": "THAL",
+  "version": "1.4.0",
+  "description": "A thinking partner whose principles are moves, not moods. Code rolls the dice, small groups go out and seek, a chooser picks one idea whole, an assayer tests it, and a notebook remembers.",
+  "author": {
+    "name": "THAL"
+  },
+  "keywords": [
+    "thinking",
+    "council",
+    "conversation"
+  ]
+}

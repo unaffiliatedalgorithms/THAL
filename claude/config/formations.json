@@ -1,0 +1,6 @@
+{
+  "kindle": {"weight": 3, "about": "everyone seeks at once, unseen by each other", "stages": [["*", "*", "*"]]},
+  "relay":  {"weight": 2, "about": "the question is turned first, then answered", "stages": [["question"], ["*", "*"]]},
+  "forge":  {"weight": 2, "about": "two ideas, then one hard blow", "stages": [["*", "*"], ["friction"]]},
+  "ember":  {"weight": 2, "about": "an old idea is rekindled, then struck", "stages": [["surpassing", "*"], ["friction"]]}
+}

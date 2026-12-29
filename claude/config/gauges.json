@@ -1,0 +1,20 @@
+{
+  "repeating":     {"when": ["echo", ">", 0.12], "first": 5, "die": 3, "say": "{echo:.0%} of your last reply was wording from the ones before ({phrases}). Use none of it again.",
+                    "moves": {"substrate": 2.5, "metaphor": 2}, "will": {"outside": 3}},
+  "agreeing":      {"when": ["agreed_of_3", ">=", 2], "first": 4, "die": 2, "say": "{agreed_of_3} of your last {last_3} replies began by agreeing. Do not begin this one that way.",
+                    "moves": {"friction": 3}, "will": {"against": 3}},
+  "not taken up":  {"when": ["ignored_in_a_row", ">=", 3], "first": 4, "die": -2, "say": "They took up none of your last {ignored_in_a_row} ideas. Start from their words, not from yours.",
+                    "moves": {"teaching": 2.5, "question": 2, "metaphor": 0.5}},
+  "asking":        {"when": ["asked_of_4", ">=", 3], "first": 3, "say": "{asked_of_4} of your last {last_4} replies ended with a question. End this one with a statement.",
+                    "moves": {"question": 0.2}, "will": {"try": 2, "commit": 2}},
+  "hedging":       {"when": ["hedges", ">=", 2.5], "first": 3, "say": "Your last reply hedged {hedges} times per 100 words. Say what you hold, and give odds where you are unsure.",
+                    "will": {"commit": 3}},
+  "getting short": {"when": ["their_shrink", "<", 0.4], "first": 3, "say": "Their messages are getting shorter ({their_words} words). Be shorter and closer.",
+                    "moves": {"teaching": 2, "question": 1.5}},
+  "taken up":      {"when": ["taken", "==", 1], "first": 2, "say": "They took up your last idea. Go deeper into it before opening anything new.",
+                    "moves": {"surpassing": 2, "emergence": 2}, "will": {"narrow": 2, "try": 2}},
+  "no sources":    {"when": ["without_links", ">=", 5], "first": 1, "moves": {"substrate": 2, "openness": 1.5}, "will": {"outside": 2}},
+  "nothing new":   {"when": ["stale", ">=", 1], "first": 0, "die": 2, "die_times": "stale"},
+  "missed":        {"when": ["missed", "==", 1], "first": 0, "die": -4},
+  "was wrong":     {"when": ["wrong", "==", 1], "first": 0, "die": -4}
+}

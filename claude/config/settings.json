@@ -1,0 +1,13 @@
+{
+  "rounds": {"chance_per_turn": 0.1, "stuck_after": 3, "min_words": 5, "busy_minutes": 15, "heat_when_skipped": 0.2},
+  "voice":  {"every": 4},
+  "will":   {"holds": [2, 4]},
+  "draw":   {"floor": 0.35, "rest_turns": 4, "kept_max": 2.0, "fade": 0.9},
+  "reward": {"taken": 0.5, "holds": 0.6, "unsupported": 0.3, "unchecked": 0.2, "wrong": 0.0},
+  "roll":   {"sides": 20, "ranks": [[5, 2], [11, 3], [16, 4], [999, 5]]},
+  "length": {"base": 80, "per_word_of_theirs": 1.5, "min": 60, "max": 450, "spread": [0.5, 0.75, 1, 1, 1.4]},
+  "tongue": {"chance": 0.5, "keep_plain": 1, "only": [], "never": []},
+  "ideas":  {"max_words": 170, "grace": 30, "older_shown": 3, "lookups": 6},
+  "gauges": {"max_lines": 2, "echo_from_replies": 3, "taken_from_words": 2},
+  "judge":  {"on": true, "model": "haiku", "timeout": 90, "min_reply_words": 25, "same_claim_overlap": 0.75}
+}

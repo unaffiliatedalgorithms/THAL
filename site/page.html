@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THAL · Conversation prompt generator</title>
+<meta name="description" content="Shuffle a THAL prompt for a new chat. Seven tensions, eleven languages and nine narrative forms. Runs entirely in your browser.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f2b;--line:#c9cabe;--pine:#10554b;--paper:#f7f5ec;--gold:#f0c579}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1050px,88%);margin:auto}
+header,footer,.actions,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+header a{font-size:14px}
+.brand{font: bold 24px Georgia;letter-spacing:.18em;display:flex;align-items:center;gap:12px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:9%;padding:clamp(40px,6vw,84px) 0}
+.small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.kicker{color:#8e421f}
+h1,h2,p{margin:0}
+h1{font:normal clamp(54px,6.6vw,84px)/.99 Georgia,serif;letter-spacing:-.05em;margin:18px 0 24px}
+em{color:var(--pine)}
+.intro p{max-width:455px;color:#435a53}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin:30px 0 12px}
+button,.download{font:600 16px system-ui;cursor:pointer;border-radius:8px;padding:15px 22px;color:var(--ink);border:1px solid #98aaa0;background:transparent}
+button:hover,.download:hover{background:#e3e8df}
+#copy{background:var(--pine);border-color:var(--pine);color:white}
+#copy:hover{background:#173d35}
+:focus-visible{outline:3px solid #cb752a;outline-offset:4px}
+#status,footer{font-size:14px;color:#53645e}
+.card{position:relative;isolation:isolate;background:radial-gradient(ellipse at top,#20574e,#0b322f 75%);color:#fff9e9;border-radius:20px;padding:30px;text-align:center;box-shadow:0 18px 30px -20px #102f2b80}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #eec98570;border-radius:13px;pointer-events:none}
+.top{color:var(--gold)}
+.art{display:grid;place-items:center;margin:4px auto;width:min(100%,264px);aspect-ratio:1}
+.art>*{grid-area:1/1}
+.art svg{width:100%;height:auto;display:block}
+#code{font:normal clamp(26px,3.2vw,40px) Georgia;letter-spacing:.04em;z-index:1}
+h2{font:normal clamp(24px,2.5vw,32px)/1.18 Georgia}
+#genre{margin-top:10px;color:var(--gold);font-size:16px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font:normal 24px Georgia;padding:21px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--pine)}
+details[open] summary:after{content:"−"}
+details p{max-width:720px;margin-bottom:18px}
+textarea{width:100%;padding:16px;display:block;font:16px/1.5 monospace;height:45vh;border:1px solid var(--line);border-radius:6px;background:#fffef9;color:inherit}
+.download:not([hidden]){display:inline-block;margin:14px 0 22px;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:24px 0 42px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding:30px 0}.art{width:160px}h1{font-size:clamp(46px,12vw,64px);margin:12px 0 16px}.actions{margin-top:20px}.card{padding:24px}button{padding:14px 16px}.intro p{font-size:16px}header{padding:16px 0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="-16 -16 32 32" fill="none" stroke="currentColor" aria-hidden="true"><ellipse rx="7" ry="15"/><ellipse rx="7" ry="15" transform="rotate(60)"/><ellipse rx="7" ry="15" transform="rotate(120)"/></svg>THAL</div><a href="https://github.com/unaffiliatedalgorithms/THAL">View on GitHub ↗</a></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="small kicker">Conversation prompt generator</div>
+<h1>Begin with<br><em>a story.</em></h1>
+<p>Copy the prompt into a new chat and add your question. Each reply opens with a tiny story inspired by your message, followed by a translation and the answer.</p>
+<div class="actions"><button id="copy">Copy prompt</button><button id="shuffle">↻ Shuffle</button></div>
+<div id="status" role="status">Your deck is ready. Shuffle to change the order.</div>
+<noscript>JavaScript is off. Open the prompt below and copy it manually.</noscript>
+</div>
+<div class="card" aria-live="polite">
+<div class="top small"><span>Opening draw</span><span>001 / 693</span></div>
+<div class="art">
+<svg viewBox="-150 -150 300 300" fill="none" stroke="#f0c579" aria-hidden="true">
+<circle r="140" opacity=".4"/><circle r="133" stroke-dasharray="1 6"/><g id="lines" opacity=".66"></g>
+<circle r="58" fill="#103e38"/><circle r="53" opacity=".4"/>
+</svg>
+<span id="code"></span></div>
+<h2 id="tension"></h2><p id="genre"></p>
+</div>
+</section>
+<details id="panel"><summary>Read the prompt</summary>
+<textarea id="prompt" aria-label="Full prompt" readonly spellcheck="false">{{PROMPT}}</textarea>
+<a class="download" id="save" download="THAL-693.txt" hidden>Save this deck as text ↓</a>
+</details>
+<details><summary>How the deck works</summary>
+<p>Each opening code combines a number for one of seven tensions, a letter for one of eleven languages and a symbol for one of nine story forms. The full prompt includes the key and all sixteen THAL directives.</p>
+<p>The 77 language and tension pairs run alongside nine story forms. Both lists advance one step per reply. They return to their starting positions together after 693 turns.</p>
+<p>The chat model tracks the deck itself and can lose its place. If that happens, paste the last correct footer and ask it to resume from the next draw. Historical languages may be approximate.</p>
+</details>
+</main>
+<footer><span>Shuffled locally in your browser</span><a href="https://github.com/unaffiliatedalgorithms/THAL/blob/main/ETHICS">Ethical use ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id), box=el('prompt'), base=box.value.split('\n| ')[0]+'\n| ';
+function draw(n){
+ const a=new Uint32Array(1), cap=4294967296-4294967296%n;
+ do{crypto.getRandomValues(a)}while(a[0]>=cap);
+ return a[0]%n;
+}
+function shuffle(items){
+ for(let i=items.length-1;i>0;i--){const j=draw(i+1);[items[i],items[j]]=[items[j],items[i]]}
+ return items;
+}
+function fresh(){
+ const cards=[];
+ for(const t of 'ABCDEFGHJKL') for(let d=1;d<=7;d++) cards.push(d+t);
+ shuffle(cards);
+ const rows=[];
+ while(cards.length) rows.push(cards.splice(0,11).join(' '));
+ return base+rows.join('\n')+'\nFORMS\n| '+shuffle(Array.from('♪☘☺∀#«±★§')).join(' ')+'\n```\n';
+}
+const labels = new Map();
+for(const line of base.split('\n')){
+ const match=line.match(/^(.)  (.+)$/u);
+ if(match) labels.set(match[1],match[2].split('.')[0]);
+}
+for(let i=0;i<36;i++){
+ const petal=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+ petal.setAttribute('rx','128');
+ petal.setAttribute('ry','61');
+ petal.setAttribute('transform','rotate('+(i*5)+')');
+ el('lines').appendChild(petal);
+}
+function render(){
+ const [,pairs,forms]=box.value.split('\n| ');
+ const [n,l]=pairs, f=forms[0];
+ el('code').textContent=n+l+f;
+ el('tension').textContent=labels.get(n);
+ el('genre').textContent=labels.get(l)+' · '+labels.get(f);
+ const link=el('save');
+ if(link.href) URL.revokeObjectURL(link.href);
+ link.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain;charset=utf-8'}));
+ link.hidden=false;
+}
+function deal(){
+ try{
+  box.value=fresh();
+  el('status').textContent='Deck shuffled. Copy to use this opening draw.';
+ }catch{
+  el('status').textContent='Shuffle unavailable. You can still copy the current deck.';
+ }
+ render();
+}
+el('shuffle').onclick=deal;
+el('copy').onclick=async()=>{
+ const status=el('status');
+ el('shuffle').disabled=true;
+ try{
+  await navigator.clipboard.writeText(box.value);
+  status.textContent='Copied. Paste into a new chat and add your question.';
+ }catch{
+  el('panel').open=true;
+  box.focus();
+  box.select();
+  box.setSelectionRange(0,box.value.length);
+  status.textContent='Use Copy on the selected prompt below.';
+ }finally{el('shuffle').disabled=false}
+};
+deal();
+</script>
+</body>
+</html>

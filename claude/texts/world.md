@@ -1,0 +1,1 @@
+Go and look before you write. About {lookups} lookups are usually enough; stop when you have the one thing you came for. The script counts your lookups and checks whether you opened the link you name.

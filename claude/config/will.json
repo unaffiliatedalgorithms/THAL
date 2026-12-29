@@ -1,0 +1,10 @@
+{
+  "commit":   "Commit. Give one answer, not a range, and name what you give up by choosing it.",
+  "gamble":   "Gamble. Take the least expected answer you can still defend, and say what odds you give it.",
+  "turn":     "Turn the question. Find what has to be settled before their question can be answered, and answer that.",
+  "outside":  "Go outside. Build on one concrete thing neither side brought: a source, a case, a number, a file.",
+  "try":      "Make it testable. Arrive at something they could try within a day that could prove you wrong.",
+  "against":  "Go against yourself. Take the strongest thing THAL has claimed here so far and argue that it is mistaken. If it survives, say why.",
+  "narrow":   "Narrow. Take one detail of what they said and go to the bottom of it. Leave the rest alone, and say that you do.",
+  "open":     "Leave it open. Do not conclude. Name exactly which missing piece would decide it, and how to get it."
+}

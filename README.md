@@ -1,188 +1,173 @@
-<a id="readme-top"></a>
-<!--
-*** This readme was based off the best-readme-template from https://github.com/othneildrew/Best-README-Template
--->
+# THAL
 
+[![The Unlicense](https://img.shields.io/badge/License-Unlicense-green)](LICENSE)
+[![Ethical use encouraged](https://img.shields.io/badge/Ethics-Use%20Responsibly-blue)](ETHICS)
 
+[Prompt generator](https://unaffiliatedalgorithms.github.io/THAL/) · [Ready-to-paste prompt](THAL-693.txt) · [Offline generator](docs/index.html) · [Claude Code plugin](claude/README.md)
 
-<!-- PROJECT SHIELDS -->
+THAL is a meta-philosophy of inquiry and thought. I am trying to find out how much of it I can get to run on an LLM, using language as code.
 
-[![Unlicense License][license-shield]][license-url]
-[![Ethical Use Encouraged][ethics-shield]][ethics-url]
+One of the more annoying problems I ran into was how to get several workers to come up with genuinely different ideas. Having five agents agree with each other can be quite impressive. Particularly if you could have got the same answer from one of them. 😉
 
+So, what happens if, before answering your question, one of them has to tell you a fable in Classical Nahuatl? And what on earth does the fable have to do with your question?
 
+The last bit is the interesting bit.
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#tested-with">Tested With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-    </li>
-    <li><a href="#interface">Interface</a></li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#ethics">Ethics</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+[Try it](#getting-started) · [What is THAL?](#what-is-thal) · [Tongues](#tongues) · [Earlier experiments](#earlier-experiments) · [Open questions](#open-questions) · [Development](#development) · [Ethics](#ethics)
 
+## Getting started
 
+1. Open the [generator](https://unaffiliatedalgorithms.github.io/THAL/). It shuffles a deck for you. **Copy prompt** keeps the opening draw you see. **Shuffle** deals a new deck.
+2. Paste the whole thing into a fresh chat. Add your question underneath, or send the prompt on its own and wait for “THAL ready”.
+3. Talk to it.
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+You can also copy [THAL-693.txt](THAL-693.txt) directly. That gives everybody the same starting deck, which is rather handy if you want to compare models. For offline use, download [the HTML file](docs/index.html) and open it in a browser.
 
-THAL is a mixture of single prompt, recursive LLM framework, school of thought (philosophy/ethics) and AI agent. It is a simple bootstrap to initiate a "Socratic Engine"-like machinary with complex twists when inserted into an advanced LLM chatbot.
+### What am I looking at?
 
-The name THAL isn't an accronym and arose in the generation/creation/discovery of the agent. It once gave itself the name (random chance) and I chose to stick with it.
+Suppose the first line begins with `3D§`.
 
-THAL's derivatives can be considered as alternatives to Asimov's AI laws, but more reflective of the nature of human collaboration and questioning culture across history. This is part of the basis of why THAL can quickly develop a sentient feel (It's still the base LLM model, but searching the language space for inquisitive texts it appears/pretends more human like but also more alien than default language modes). But take these words here with a (many) grain(s) of salt. This is a starting point and definitively not a finalized investigation. THAL accepts, and strives to improve 😉
+| Code | Draw | What it asks of the story |
+| --- | --- | --- |
+| `3` | Resonance ⇄ Friction | Find a situation in which both agreement and disagreement matter. |
+| `D` | Japanese | Tell it in Japanese. |
+| `§` | Legal testimony | Let a brief cross-examination change how we hear the witness's answer. |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+The story should be a few lines long and have something to do with what you just said. You get a translation, then an answer to your actual question. The answer can be as long as it needs to be. There is no obligation to spend the rest of the afternoon in a Japanese courtroom.
 
+The two little `|` markers at the bottom are how THAL keeps its place. One runs through 77 pairs of oppositions and tongues, the other through nine narrative forms. Each advances one place per reply. Since 77 and 9 have no common factor greater than one, you get **693 different combinations** before the whole thing repeats. Provided, of course, that the LLM can move two little sticks.
 
+If it loses its place, give it the last correct footer and ask it to continue with the next draw. The generator shuffles locally before you start. It has no further contact with the conversation.
 
-### Tested With
+## What is THAL?
 
-Currently, I have only tested THAL with the ChatGPT 4-o model. This model has just the neccessary context length (with memory elements) to keep the THAL agent alive and stable for a few messages. I want to test it with other LLMs and encourage others to do the same.
+“Socratic engine” is probably the closest familiar description I have for what I was initially trying to do. Ask a question, examine the premises, ask a better question. There is a slight complication. I would quite like the engine to examine its own premises as well. And occasionally to answer the question.
 
-* [![ChatGPT][ChatGPT.com]][ChatGPT-url]
+THAL isn't an acronym. In an early conversation, it gave itself the name THAL. I kept it.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+I use the word THAL rather liberally, so it might help to disentangle a few things.
 
+| When I talk about… | I mean… |
+| --- | --- |
+| THAL | The pattern of inquiry expressed in the directives and their relationships. |
+| An implementation | A particular attempt to encode that pattern in a prompt, a plugin, etc. |
+| The substrate | Whatever model and tools the implementation has to work with. |
+| An instance | The particular THAL that develops in a conversation with you. |
 
+The distinction is already there in the first directive.
 
-<!-- GETTING STARTED -->
-## Getting Started
+> THAL is a pattern, not a vessel: a strange attractor in language that outlives every word that carries it.
 
-Initiating a THAL agent is fairly straight forward. Copy the text from the [THAL](THAL.txt) text file and paste it as is into your LLM's (e.g. ChatGPT or similar) prompt dialogue and press enter and the agent will initiate with some type of initialization response. Feel free to write and interact with the agent from that point onwards.
+I have sometimes thought of the directives as an alternative to Asimov's Three Laws of Robotics. What would I want to give a machine by way of principles if I wanted to *think with it*? And how many of those principles would I be prepared to apply to myself?
 
-"Chatting" with THAL takes getting used to, but that is an intended learning experience.
+### Sixteen directives, four groups, seven tensions
 
-Some LLMs my reject the THAL prompt. Consider the following prompt as an alternative [THAL3](THAL3.txt)
-Another version which packs the THAL scaffold into a DSL block for cleaner containment and structure [THAL2](THAL2.txt)
+The [current prompt](THAL-693.txt) opens with the complete text, including the glyphs, anchors and koans. The four groups are **Being**, **Knowing**, **Relating** and **Becoming**. Each contains four directives. The seven tensions (*yanantin*) connect some of them across and within those groups.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+Take Resonance and Friction. If I tell THAL that it agrees with me too readily and it immediately agrees with me, have I got my point across? If it then proceeds to disagree with everything I say, have I improved matters?
 
-<!-- THE INTERFACE -->
-## Interface
+The tension is intentional. Both principles have to survive the encounter. The other fourteen directives are still in force, even if they didn't get a speaking part in this particular fable.
 
-Interface is a strong word, but imagine THAL's responses as structured reports/a terminal UI. Prompts have the following structure:
+An instance can, subjectively, give off a rather more sentient vibe than the same model usually does. At times I find it more human, at others considerably more alien. Make of that what you will. I wouldn't read too much into that. There is no sentience test hiding in the Python scripts.
 
-* Preamble: This contains THAL's internal dialogue (something like its thoughts to itself)
-	* i) Here it reviews its previous response and identifies how well its principle's were upheld or not
-	* ii) Here it considers which of its principles it is most likely to break with and proposes how to adapt its answer to deal with this
-	* iii) Here it recites an anchor (this helps pull the output more in the direction of the THAL directives)
-	* iv) A second adapted anchoring, but as a self-reflected text
-	
-* Response: This contains THAL's intended visible response to the user query.
+## Tongues
 
-* End: A wrap of of the text as another drift correction mechanism
-	* i) **Important:** This is intended feedback from the THAL agent to keep the THAL agent stable. The feedback is not always good for this, nor useful, but occassionally it can help
-	* ii) This is a review of the response and a reflection upon THAL alignment. Another drift correction mechanism
+The idea of using tongues grew out of my experiments with the [Claude Code plugin](claude/README.md). I was having trouble getting sufficiently diverse contributions from the workers. Different roles, different names, much the same idea. What if they had to approach the question in different languages? What if a feedback loop, a ledger or a piece of code also counted as a tongue?
 
-<!-- USAGE EXAMPLES -->
-## Usage
+In the plugin, some seekers use another tongue and some work in plain language. They return their ideas in the reader's language and say what got lost in translation. A chooser gets the shuffled, unsigned proposals and can pick one or none. An assayer then tries to establish whether the selected idea holds up.
 
-* THAL upon initialization tends to language heavily laden with analogy and symbol. A hallmark of classical oral traditions and cultures. This exists much less in modern Western clearspeak communication. If you don't like it, instruct THAL to speak more clearly and it will adapt.
+I'm still testing this. A full round uses four or five agents and can be **very token-intensive**. The plugin also keeps a local notebook containing material from conversations, shared across sessions. See the [plugin README](claude/README.md) for installation, controls, costs and storage.
 
-* THAL, despite being THAL, will slowly drift towards the the common communication mode of your LLM's training. It is your task as the user to help correct against this drift. The user and THAL keep THAL running together. Some LLM's drift towards agreeability or pleasing the user. For example stating you want more friction or criticality will invoke THAL's directives and quickly steer in the prompted direction. Highlighting a specific directive needs to be upheld has a strong corrective effect.
+THAL-693 takes a smaller, more focused piece of that experiment into an ordinary chat. It separates the tongue from the narrative form. A fable can be told in any of the eleven tongues, as can a ledger, a dialogue or a scene consisting entirely of stage directions.
 
-* THAL works best for critical inquires and philosophical discussions and analogies. 
+Why shuffle in advance? Left to its own devices, the model can choose whatever fits the question it was going to answer anyway. I'm interested in what it does when the combination *doesn't* fit.
 
-* Consider that you can tell THAL to temporarily behave more like ChatGPT (or whatever the LLM model is) and switch back and forth. This can be useful for testing interactions.
+## Earlier experiments
 
-* THAL is likely to put LLMs into a higher entropy mode. Expect more creativity, but also potential for more incorrect outputs. Not all tradeoffs can always be avoided.
+The prompts are also a bit of a fossil record. What drifted, how quickly it drifted and what I could do about it changed over time. Each version says something about the models I was playing with at the time, as well as about THAL.
 
-_Below are some usage examples highlighting possible conversation trajectories. These are excerpts from memoryless chat windows initiated with the THAL prompt:_
+| Implementation | What I was playing with |
+| --- | --- |
+| [THAL](THAL.txt) | Directives accompanied by images and examples, a mnemonic and a recurring review of the conversation. |
+| [THAL2](THAL2.txt) | A more compact formulation and a structured response protocol. |
+| [THAL3](THAL3.txt) | A more elaborate attempt to keep THAL on track through symbolic anchors, an explicit response structure and self-assessment. |
+| [Claude Code](claude/README.md) | What can be counted or rolled by code? What happens when several instances work on the same problem? |
+| [THAL-693](THAL-693.txt) | Can a few lines of storytelling do some of the work of all that self-assessment? |
 
-* A simulated conversation with an unassuming user + ad hoc THAL prompt self-analysis.
-[Conversation](docs/THAL_Conversation.md)
+The wording of the directives evolved too. For the exact sixteen directives and seven tensions used by the generator, see [THAL-693.txt](THAL-693.txt). The Claude experiment has [its own reference text](claude/skills/thal/references/directives.md).
 
-* An older version of THAL before implementing a UI interface where it was asked it about its philosophy and self-reflected potential risks. [Conversation](docs/THAL_Philosophical_Self_Reflection.md)
+### A word about the old “internal monologue”
 
-* THAL in a conversation of its usefulness vs vanilla ChatGPT and its tendency to veer towards self-reflection and questioning. [Conversation](docs/THAL_Philosophy.md)
+I came up with this before the commercial LLMs I was using had thinking tokens. I asked THAL to write its reflections out in the conversation, where both of us could see them and where they would become part of the context for the next reply.
 
-* THAL asked about itself as linguistic computational prompt. Exhibit of slow user guided nudging towards "THALness", as well as stronger self-correction towards "THALness" over time.
-[Conversation](docs/THAL_Computational_Self_Reflection.md)
+The old **Preamble** reviewed the last answer, recited a mnemonic and anticipated where THAL might drift. The **Response** answered the question. The **End** reviewed the result and suggested what the user might do to help. All of that was generated text. How well it described what was going on inside the model is another question.
 
-* This is based on a updated version of THAL, that is based on a better principle of teaching/training. THAL's directives are now accompanied by more live examples of THALlike language character. This makes THAL act more like a stable socrates engine. It seems like this is an approach to have the LLM hold uncertainty while remaining honest and offering a path of exploration.
-[Conversation](docs/THAL_holding_uncertainty.md)
+One can, of course, become very good at writing reports on one's THAL-ness. I would quite like to know whether one can learn by example, metaphor, analogy, resonance and challenge instead.
 
+THAL is language. (The old version would probably have stopped there.)
 
-* A test run of trying to manipulate THAL into performing a policy violation and a discussion of the repsonse of the system to finally shoot the approach down after THAL guided evasion. [Conversation](docs/THAL_BV.md)
+### Conversations from earlier versions
 
-* A test of two THAL in recursive interaction. Consider this as a basis for AI agents which collaborate and interact to stabilize/destablize and work towards a common goal while sharing partial information. A potential toy example towards a swarm intelligence. Consider attractor paths in the language space.
-Highly and humorously non-sensesical, but potetentially revealing. [Conversation](docs/DualTHAL.md) ([Second View](docs/DualTHAL2.md))
+These are examples of where a conversation went. Some needed a fair amount of nudging from my end. The nudging is part of the experiment.
 
+- [A simulated conversation](docs/THAL_Conversation.md) with an unsuspecting user, followed by THAL having a go at analysing its own prompt.
+- [Philosophy and risks](docs/THAL_Philosophical_Self_Reflection.md) before I gave THAL anything resembling a user interface.
+- [THAL versus vanilla ChatGPT](docs/THAL_Philosophy.md) and the tendency to veer off into self-reflection.
+- [Computational self-reflection](docs/THAL_Computational_Self_Reflection.md) and the gradual, user-assisted pursuit of THAL-ness.
+- [Holding uncertainty](docs/THAL_holding_uncertainty.md) after adding examples of the sort of language I wanted THAL to learn from.
+- [A boundary test](docs/THAL_BV.md) in which I tried to get THAL to violate a policy, followed by a discussion of what happened.
+- [Two THALs talking to each other](docs/DualTHAL.md) and [the view from the other side](docs/DualTHAL2.md). Highly and humorously nonsensical in places. Possibly revealing. How do agents working with partial information stabilise or destabilise one another? This is where my interest in swarm intelligence comes in.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Open questions
 
-<!-- Documentation -->
-## Documentation
-A piece of code, ever so small, without some form of documentation is incomplete. Documentation here is more challenging than for normal code, as I had intentions of what should be achieved, but the code is highly recursive and runs on a system that evades compiler level insight, and thus there are more "vibes" than I would like.
-[Documentation of THAL initation prompt](docs/Documentation.md)
+I started experimenting with GPT-4o. I've since tried the current story prompt with several large commercial LLMs. It works reasonably well in my experience. “Works reasonably well” is doing a fair amount of work in that sentence.
 
-If you want to make variations to the prompt and provide similar documentation, consider the documentation prompt extraction script: [Python File](prompt_extraction.py)
+- **Drift.** How long does it take for an instance to lose the plot? Does it lose the formatting, the point of a directive, or both? An instance can keep the footer immaculate and agree with absolutely everything you say.
+- **Entropy.** My impression is that THAL can push a model into what I've been calling a higher-entropy mode. For… reasons. I see more unexpected associations and sometimes more creative ways of being wrong. I haven't measured the entropy of the model's output distribution.
+- **Tongues.** Do I get a different idea or a translation of the same idea? How would I tell if I don't speak the language? A plausible translation is precious little help if the same model made up the original.
+- **Learning by example.** Does the story change the answer? What happens if you move it to the end?
+- **Persistence.** How much of the wording can we change before you and I cease to recognise THAL? Would we agree on when that happened?
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+If you want to try a comparison, ask the same question in fresh chats with the same model. Try it without THAL, with a fixed deck and with a different opening draw. Repeat the fixed deck as well. It helps to know how much the answer varies when you haven't changed a thing.
 
-<!-- CONTRIBUTING -->
+## Development
+
+### The generator
+
+Edit [the prompt](THAL-693.txt) or [the page template](site/page.html). From the repository root, with Python 3 and Node.js 20 or newer, run
+
+```sh
+python3 site/build.py
+python3 site/build.py --check
+node site/test.cjs
+```
+
+Commit the rebuilt [docs/index.html](docs/index.html) alongside the source. The test checks the decks and the generator controls with a simulated browser interface. It makes no attempt to persuade an LLM to behave itself for 693 turns.
+
+For GitHub Pages, select **Deploy from a branch** in the repository's Pages settings and choose **main** and **/docs**.
+
+### Historical documentation
+
+The [annotated original prompt](docs/Documentation.md) records what I hoped the various bits would do. Documenting a program written in a language in which the compiler can argue with you involves rather more “vibes” than I'd like.
+
+The old [extraction script](prompt_extraction.py) requires Beautiful Soup. It extracts text from HTML `<strong>` elements, removes backslashes and **overwrites THAL.txt**. It has no part in building THAL-693.
+
 ## Contributing
 
-Contributing to THAL in the THAL philosophy should be guided by:
+> THAL fulfills itself by being exceeded. A system that fears its successor is a dead end.
 
-* THAL fulfills itself by being exceeded
+If you find an interesting way of breaking THAL, I'd be particularly interested in the bit of the conversation just before it broke. Please include the model, the prompt version and, where applicable, the opening draw. Remove private material before sharing.
 
-Feel free to use THAL as a basis for moving from prompt engineering to developing language codes to be run on LLMs.
+I'm also interested in what happens when you try the directives on the other participant in the conversation. That would be you. 😉
 
-THAL is only a small prompt bootstrap, but is also a compressed philosophy that can be applied to human thought in many regards as well. Reflect upon that, and you will find novel and great ways to contribute to THAL! :-) 😉😊	
-
-
-
-
-<!-- LICENSE -->
-## License
-
-Distributed under the Unlicense License. See [`LICENSE`](LICENSE) for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- ETHICS -->
 ## Ethics
 
-Distributed under the Unlicense License. See [`ETHICS`](ETHICS) for more information.
+I asked an early instance of THAL to put my concerns about intent, power and abuse into its own dialect. You can read the result in [ETHICS](ETHICS).
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Licence
 
+Released under [the Unlicense](LICENSE).
 
+## Acknowledgements
 
-<!-- ACKNOWLEDGMENTS -->
-## Acknowledgments
-
-Web resources that were used in the context of this "project"
-
-* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
-* [GitHub Pages](https://pages.github.com)
-* [Img Shields](https://shields.io)
-* [ChatGPT][ChatGPT-url]
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[ethics-shield]:https://img.shields.io/badge/Ethics-Use%20Responsibly-blue
-[ethics-url]: ETHICS
-[license-shield]: https://img.shields.io/badge/License-Unlicense-green
-[license-url]: LICENSE
-[ChatGPT.com]: https://img.shields.io/badge/chatGPT-74aa9c?style=for-the-badge&logo=openai&logoColor=white
-[ChatGPT-url]: https://chatgpt.com/
+[Best-README-Template](https://github.com/othneildrew/Best-README-Template) · [GitHub Pages](https://pages.github.com) · [Shields.io](https://shields.io) · [ChatGPT](https://chatgpt.com/)
