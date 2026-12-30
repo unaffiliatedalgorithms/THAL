@@ -14,8 +14,10 @@ async function check(){
  const link=page.match(/id="source" href="([^"]+)"/)[1];
  assert.equal(link,'./THAL-770.txt');
  const changed=original.replace('Set up an expectation','Test a new expectation');
+ const legacy=changed.split('The footer has three')[0]+'The footer contains two independently shuffled sequences.\n'+
+  changed.slice(changed.indexOf('1. Open with'),changed.indexOf('5. End with'))+'5. Close\nPAIRS\n| 1A 2B';
  for(const [protocol,source,expected] of [
-  ['https:',changed,changed],['https:','broken',original],['https:',null,original],['file:',null,original]
+  ['https:',changed,changed],['https:',legacy,changed],['https:','broken',original],['https:',null,original],['file:',null,original]
  ]){
   nodes.source={href:link};
   nodes.prompt.value=original;
@@ -32,14 +34,20 @@ async function check(){
  for(let trial=0;trial<100;trial++){
   const text=nodes.prompt.value;
   assert.equal(text.split('\n| ')[0],original.split('\n| ')[0]);
-  const [,p,f]=text.split('\n| ');
-  const pairs=p.split('\nFORMS')[0].split(/\s+/), forms=f.split('\n')[0].split(' ');
-  assert.equal(pairs.length,77);
-  assert.equal(forms.length,10);
-  assert(pairs.every(c=>/^[1-7][A-HJKL]$/.test(c)));
-  assert(forms.every(c=>/^[♪☘☺∀#«±★§!]$/.test(c)));
-  const codes=Array.from({length:770},(_,i)=>pairs[i%77]+forms[i%10]);
-  assert.equal(new Set(codes).size,770);
+  const rows=text.split('\n| ').slice(1).map(s=>s.split('\n')[0].split(' '));
+  assert.deepEqual(rows.map(r=>r.length),[7,11,10]);
+  const alphabets=['1234567','ABCDEFGHJKL','♪☘☺∀#«±★§!'];
+  rows.forEach((r,i)=>assert.deepEqual([...r].sort(),[...alphabets[i]].sort()));
+  const codes=[];
+  const pos=[0,0,0];
+  for(let turn=0;turn<=770;turn++){
+   const code=rows.map((r,i)=>r[pos[i]]).join('');
+   rows.forEach((r,i)=>pos[i]=(pos[i]+1)%r.length);
+   assert.deepEqual(rows.map((r,i)=>(r.indexOf(code[i])+1)%r.length),pos);
+   codes.push(code);
+  }
+  assert.equal(new Set(codes.slice(0,770)).size,770);
+  assert.equal(codes[770],codes[0]);
   assert.equal(nodes.code.textContent,codes[0]);
   assert(nodes.tension.textContent.includes('⇄'));
   assert(!nodes.genre.textContent.includes('undefined'));

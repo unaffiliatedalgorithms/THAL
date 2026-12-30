@@ -37,7 +37,9 @@ The tenth form, `!`, is a joke. Do let me know if you find a model that can tran
 
 The story should be a few lines long and have something to do with what you just said. You get a translation, then an answer to your actual question. The answer can be as long as it needs to be. There is no obligation to spend the rest of the afternoon in a Japanese courtroom.
 
-The two little `|` markers at the bottom are how THAL keeps its place. One runs through 77 pairs of oppositions and tongues, the other through ten narrative forms. Each advances one place per reply. Since 77 and 10 have no common factor greater than one, you get **770 different combinations** before the whole thing repeats. Provided, of course, that the LLM can move two little sticks.
+The three little `|` markers at the bottom are how THAL keeps its place. Each moves one step per reply, wrapping around its own row. Seven oppositions, eleven tongues and ten forms are pairwise coprime, so you get **770 different combinations** before the whole thing repeats. Provided, of course, that the LLM can move three little sticks.
+
+The old footer had 87 entries. This one has 28. I've traded a fair bit of copying for one extra stick. Whether that's a good bargain is an empirical question. The last opening code also tells you exactly where all three sticks belong.
 
 If it loses its place, give it the last correct footer and ask it to continue with the next draw. The generator shuffles locally before you start. It has no further contact with the conversation.
 

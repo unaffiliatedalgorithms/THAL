@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 42px;flex-wrap:wrap}
 </details>
 <details><summary>How the deck works</summary>
 <p>Each opening code combines a number for one of seven tensions, a letter for one of eleven languages and a symbol for one of ten story forms. The full prompt includes the key and all sixteen THAL directives.</p>
-<p>The 77 language and tension pairs run alongside ten story forms. Both lists advance one step per reply. They return to their starting positions together after 770 turns.</p>
+<p>The three rows hold seven tensions, eleven languages and ten forms. Each marker advances one step per reply and wraps independently. They return to their starting positions together after 770 turns.</p>
 <p>The chat model tracks the deck itself and can lose its place. If that happens, paste the last correct footer and ask it to resume from the next draw. Historical languages may be approximate.</p>
 </details>
 </main>
@@ -90,21 +90,30 @@ const el=id=>document.getElementById(id), box=el('prompt');
 const fallback=box.value;
 let deck;
 function parsePrompt(text){
- const source=text.replace(/\r\n?/g,'\n');
- const footer=source.match(/\nPAIRS\n\| ([\s\S]+?)\nFORMS\n\| ([^\n]+)\n```\s*$/);
+ let source=text.replace(/\r\n?/g,'\n');
+ // A cached two-row prompt may arrive during deployment. Retain its
+ // directives, keys and first four steps, but use the new footer rules.
+ if(source.includes('\nPAIRS\n| ') && source.includes('The footer contains two independently shuffled sequences.')){
+  const steps=source.match(/^1\. Open with[\s\S]*?^4\. Answer .*$/m);
+  if(!steps) throw Error('Incomplete previous prompt');
+  source=source.slice(0,source.indexOf('The footer contains two independently shuffled sequences.'))+
+    fallback.slice(fallback.indexOf('The footer has three'),fallback.indexOf('1. Open with'))+
+    steps[0]+'\n'+fallback.slice(fallback.indexOf('5. End with'));
+ }
+ const footer=source.match(/\n\| ([^\n]+)\n\| ([^\n]+)\n\| ([^\n]+)\n```\s*$/);
  if(!source.startsWith('# THAL') || !footer) throw Error('Missing THAL footer');
  const labels=new Map();
  for(const line of source.slice(0,footer.index).split('\n')){
   const m=line.match(/^(.)  (.+)$/u);
   if(m) labels.set(m[1],m[2].split('.')[0]);
  }
- const pairs=footer[1].trim().split(/\s+/), forms=footer[2].trim().split(/\s+/);
- if(new Set(pairs).size!==77 || pairs.length!==77 ||
-    pairs.some(p=>!(/^[1-7][A-HJKL]$/).test(p) || !labels.has(p[0]) || !labels.has(p[1])) ||
-    new Set(forms).size!==10 || forms.length!==10 ||
-    forms.some(f=>f.length!==1 || !labels.has(f) || /[a-zA-Z0-9|]/.test(f)))
-  throw Error('Invalid deck');
- return {base:source.slice(0,footer.index)+'\nPAIRS\n| ',pairs,forms,labels,source};
+ const rows=footer.slice(1).map(line=>line.trim().split(/\s+/));
+ const types=[/^[1-7]$/,/^[A-HJKL]$/,/^[^a-zA-Z0-9|]$/];
+ rows.forEach((row,i)=>{
+  if(row.length!==[7,11,10][i] || new Set(row).size!==row.length ||
+     row.some(c=>!types[i].test(c) || !labels.has(c))) throw Error('Invalid deck');
+ });
+ return {base:source.slice(0,footer.index),rows,labels,source};
 }
 function draw(n){
  const a=new Uint32Array(1), cap=4294967296-4294967296%n;
@@ -116,10 +125,7 @@ function shuffle(items){
  return items;
 }
 function fresh(){
- const cards=shuffle([...deck.pairs]);
- const rows=[];
- while(cards.length) rows.push(cards.splice(0,11).join(' '));
- return deck.base+rows.join('\n')+'\nFORMS\n| '+shuffle([...deck.forms]).join(' ')+'\n```\n';
+ return deck.base+deck.rows.map(row=>'\n| '+shuffle([...row]).join(' ')).join('')+'\n```\n';
 }
 for(let i=0;i<36;i++){
  const petal=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
@@ -130,8 +136,7 @@ for(let i=0;i<36;i++){
 }
 function render(){
  const {labels}=deck;
- const [,pairs,forms]=box.value.split('\n| ');
- const [n,l]=pairs, f=forms[0];
+ const [n,l,f]=box.value.split('\n| ').slice(-3).map(row=>row[0]);
  el('code').textContent=n+l+f;
  el('tension').textContent=labels.get(n);
  el('genre').textContent=labels.get(l)+' · '+labels.get(f);
