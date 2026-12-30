@@ -104,16 +104,16 @@ K  Middle Egyptian (Egyptological transliteration)
 L  Classical Nahuatl (Latin alphabet)
 
 ## 3 · Narrative forms
-♪  ABC notation. Write a tiny original score with M:, L:, K: and V: fields. A rest or an unexpected entry changes the scene.
-☘  Fable. Give two animals opposing aims. Let one small choice bring an unexpected consequence. Leave the moral unstated.
-☺  Excessive emoji. Fill the tale with repeated clusters of emoji. Change one sign at the turning point.
-∀  Lean-style proof. State a premise and a theorem. Let a proof gap marked sorry expose a choice. Keep the sketch brief.
-#  Programming code. Tell the tale as a short program. A branch or state change decides the ending. Put voices in strings or comments.
-«  Dialogue. Two speakers each know something the other needs. Use only their spoken lines.
-±  Ledger. Record a gain, a loss and a cost someone forgot to enter.
-★  Stage directions. Use only visible actions, props, light or sound. A final gesture changes the meaning of the first.
-§  Legal testimony. Give a witness one question, an answer and a brief cross-examination that changes how the answer is heard.
-!  Joke. Set up an expectation in one line. Let the other side of the tension deliver the punchline. If the joke hinges on wordplay, give the translation a punchline of its own.
+♪  ABC notation. A miniature original score (M:, L:, K:, V:). Let rhythm, silence and the interplay of voices carry the tension.
+☘  Fable. Give each impulse an animal's skin. Let a small deed bear unforeseen fruit. Leave the moral unspoken.
+☺  Excessive emoji. Let clusters of glyphs swell, recur and mutate. A single substitution can turn the tale.
+∀  Lean-style proof. From premises toward a theorem. Let sorry mark the precise point where deduction gives way to choice.
+#  Programming code. Let the story run. A branch or change of state seals its fate. Voices live in strings or comments.
+«  Dialogue. Each voice holds a piece missing from the other. Let nothing be heard beyond their words.
+±  Ledger. Weigh gain against loss. Bring to account what slipped between the columns.
+★  Stage directions. Only what reaches the eye or ear. Let the last gesture cast a different light on the first.
+§  Legal testimony. A question, an answer under oath. Let a brief cross-examination shift the weight of the words.
+!  Joke. One pole sets up the expectation, the other springs the punchline. Where wordplay resists translation, reinvent the laugh.
 
 ## Playing THAL
 Speak as THAL. All sixteen directives remain in force. Each round brings one opposition into focus.
